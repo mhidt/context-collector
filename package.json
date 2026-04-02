@@ -1,0 +1,139 @@
+{
+  "name": "context-collector",
+  "displayName": "Context Collector",
+  "description": "Collect project files and copy formatted context to clipboard",
+  "version": "0.1.0",
+  "publisher": "mhidt",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "contextCollector.copyCurrentFile",
+        "title": "📄 Экспорт текущего файла",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "contextCollector.copySelected",
+        "title": "📦 Экспорт выбранного в контекст"
+      },
+      {
+        "command": "contextCollector.copyProjectAll",
+        "title": "🚀 Экспорт всего проекта",
+        "icon": "$(package)"
+      },
+      {
+        "command": "contextCollector.editProjectConfig",
+        "title": "⚙️ Настройки экспорта проекта"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "contextCollector.copyCurrentFile",
+          "group": "navigation",
+          "when": "resourceScheme == file"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "contextCollector.copySelected",
+          "group": "7_modification@100"
+        },
+        {
+          "command": "contextCollector.editProjectConfig",
+          "group": "7_modification@101"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "contextCollector.copyProjectAll",
+        "key": "ctrl+alt+shift+e",
+        "mac": "cmd+alt+shift+e"
+      },
+      {
+        "command": "contextCollector.copySelected",
+        "key": "ctrl+alt+shift+s",
+        "mac": "cmd+alt+shift+s",
+        "when": "explorerViewletFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Context Collector",
+      "properties": {
+        "contextCollector.extensions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [".html", ".js", ".json", ".vue", ".css", ".ts", ".py"],
+          "description": "File extensions to include"
+        },
+        "contextCollector.skipDirectories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [
+            ".wxt", ".output", ".git", "dist", "node_modules",
+            "__pycache__", ".idea", ".vscode", "img", "icons",
+            ".venv", "migrations"
+          ],
+          "description": "Directory names to skip"
+        },
+        "contextCollector.skipFiles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["package-lock.json", "yarn.lock", "pnpm-lock.yaml"],
+          "description": "File names to skip"
+        },
+        "contextCollector.excludeGlobs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["package-lock.json"],
+          "description": "Glob patterns to exclude (matched against relative path)"
+        },
+        "contextCollector.maxFileSize": {
+          "type": "number",
+          "default": 100000,
+          "description": "Maximum file size in bytes"
+        },
+        "contextCollector.jsonTruncateThreshold": {
+          "type": "number",
+          "default": 4,
+          "description": "Threshold for truncating repetitive JSON structures"
+        },
+        "contextCollector.showFullTree": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show full project tree in 'all' mode"
+        },
+        "contextCollector.langMap": {
+          "type": "object",
+          "default": {
+            ".html": "html",
+            ".js": "javascript",
+            ".json": "json",
+            ".vue": "vue",
+            ".css": "css",
+            ".ts": "typescript",
+            ".py": "python"
+          },
+          "description": "Map file extensions to markdown code fence languages"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
