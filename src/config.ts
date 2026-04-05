@@ -90,9 +90,13 @@ export function getConfigForProject(root: string): CollectorConfig {
     }
   }
 
-  if (overrides.extensions) {
-    config.extensions = new Set(overrides.extensions);
-  }
+    if (overrides.extensions && overrides.extensions.length > 0) {
+        config.extensions = new Set(
+            overrides.extensions.map(ext => 
+                ext.startsWith('.') ? ext.toLowerCase() : '.' + ext.toLowerCase()
+            )
+        );
+    }
 
   if (overrides.maxFileSize !== undefined) {
     config.maxFileSize = overrides.maxFileSize;
